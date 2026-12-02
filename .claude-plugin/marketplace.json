@@ -1,0 +1,19 @@
+{
+  "name": "ui-comparison",
+  "owner": {
+    "name": "nathankim0",
+    "url": "https://github.com/nathankim0"
+  },
+  "metadata": {
+    "description": "Side-by-side UI screenshot comparisons.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ui-comparison",
+      "source": "./",
+      "description": "Make one AS-IS / TO-BE PNG from real UI screenshots.",
+      "category": "development"
+    }
+  ]
+}

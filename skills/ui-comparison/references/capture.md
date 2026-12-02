@@ -1,0 +1,9 @@
+# Find or capture the right UI
+
+1. Establish the earlier and updated revision or preview. For a single commit, use its parent as the earlier revision unless the user names one. For a PR, inspect its head and the base merge point. If the user compares feature flag variants, record both assignments.
+2. Read the changed files and identify the actual route or native flow. Find where the changed component is visible and reproduce that state, including any required scroll, dialog, or selection.
+3. Prefer existing evidence that meets these conditions. For GitHub, inspect PR comments, check runs, and downloadable artifacts. For example, `gh pr view <number> --json baseRefOid,headRefOid,comments,statusCheckRollup` identifies a PR's head and the checks to inspect. `gh run view <run-id> --json headSha,url` and `gh run download <run-id> -D <scratch-dir>` help inspect an applicable run. For cached results or squash merges, verify that the original evidence represents the intended screen and revision before using it. CI artifact names and paths vary by project.
+4. When evidence is missing and local capture is in scope, use the project's existing browser, simulator, or screenshot workflow. Use an isolated checkout and a safe test fixture when needed. Keep viewport, scale, theme, locale, data, and navigation state fixed. Wait for the target UI, fonts, and images before capturing. Choose an established staging or mock data path to avoid writes to live accounts.
+5. If one stage exists on only one side, leave the other group's sequence as it was. If neither an existing asset nor an authorized capture can establish one revision, state the gap and the cause.
+
+Inspect the pixels before citing a capture as proof. A build log alone verifies neither what rendered nor which controls were visible.

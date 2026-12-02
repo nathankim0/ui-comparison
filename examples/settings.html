@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification settings demo</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #202425; background: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { margin: auto; max-width: 540px; padding: 28px 24px; }
+  h1 { margin: 0 0 26px; font-size: 28px; letter-spacing: -.025em; }
+  label { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 4px; border-bottom: 1px solid #ddd; }
+  small { display: none; }
+  input { accent-color: #9d5c17; width: 20px; height: 20px; }
+  button { font: inherit; margin-top: 26px; padding: 8px 14px; }
+  .after { background: #fffaf0; }
+  .after h1 { color: #482c12; }
+  .after label { margin-bottom: 9px; padding: 13px 14px; border: 1px solid #e8dac6; border-radius: 12px; background: white; }
+  .after small { display: block; color: #5d5346; }
+  .after button { width: 100%; border: 0; border-radius: 12px; background: #e9a534; color: #2f1d10; font-weight: 700; padding: 13px; }
+</style>
+<main>
+  <h1>Notifications</h1>
+  <form>
+    <label><span>Weekly digest<small>A summary every Monday.</small></span><input type="checkbox" checked></label>
+    <label><span>New replies<small>Updates from conversations you follow.</small></span><input type="checkbox" checked></label>
+    <label><span>Product news<small>Occasional updates about new features.</small></span><input type="checkbox"></label>
+    <button type="submit">Save preferences</button>
+  </form>
+</main>
+<script>
+  document.documentElement.classList.toggle('after', new URLSearchParams(location.search).get('view') === 'after');
+  document.querySelector('form').addEventListener('submit', event => event.preventDefault());
+</script>
+</html>
